@@ -1,0 +1,5 @@
+# Reconstruct any registered weight-only checkpoint for fine-tuning.
+_target_: moe_mapf.models.reconstruct_model
+model_type: ???
+fpath: ???
+device: ${device}

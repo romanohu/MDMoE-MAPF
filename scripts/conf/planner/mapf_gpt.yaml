@@ -1,0 +1,11 @@
+# @package planner
+# MAPF-GPT; place a compatible checkpoint at fpath before evaluation.
+type: mapf_gpt
+name: mapf-gpt
+fpath: weights/model-6M.pt
+device: ${device}
+do_sample: True
+sampling_temperature: 1.0
+collision_shielding: naive       # naive | pibt
+seed: ${seed}
+batch_size: null                # optional maximum agents per neural forward

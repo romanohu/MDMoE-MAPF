@@ -1,0 +1,23 @@
+# @package planner
+# Official proroklab/hmagat checkpoint; place weights manually.
+type: hmagat
+name: hmagat
+fpath: weights/hmagat/best.pt
+device: ${device}
+sampling: probabilistic
+sampling_temperature: 1.0
+seed: ${seed}
+collision_shielding: pibt        # naive | pibt
+
+# Optional RL temperature-sampling head; null disables it.
+temperature_fpath: null          # weights/hmagat/temperature_epoch_43.pt
+temperature_min: 0.5
+temperature_max: 0.9
+temperature_embedding_size: 32
+
+# k-means hyperedge generation, at the released checkpoint's settings.
+hypergraph_comm_radius: 7
+hypergraph_initial_colour_fraction: 0.1
+hypergraph_final_colour_fraction: 0.1
+hypergraph_num_updates: 10
+hypergraph_wait_one: true

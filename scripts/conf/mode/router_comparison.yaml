@@ -1,0 +1,5 @@
+# @package mode
+name: router
+aux_loss:
+  router_z: 0.0
+  entropy: 0.0

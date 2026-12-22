@@ -1,0 +1,12 @@
+defaults:
+  - grid_config: random
+  - _self_
+seed: 123
+num_samples: 500
+max_episodes: 128
+solver_seed: 0
+solver_time_limit: 60.0
+resume: false
+hydra:
+  run:
+    dir: outputs/fixed_eval_sets/${now:%Y-%m-%d_%H-%M-%S}_${moe_mapf_run_id:}

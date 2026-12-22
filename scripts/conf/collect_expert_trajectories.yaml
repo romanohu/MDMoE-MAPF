@@ -1,0 +1,17 @@
+seed: 42
+num_samples: 10
+max_attempts: null
+save_animation: false
+dataset_size: 100  # accepted trajectory instances per raw pickle
+use_quality_filter: false
+max_sum_of_costs_subopt: 2.0
+max_makespan_subopt: 2.0
+
+defaults:
+  - expert: lacam3
+  - grid_config: random
+  - _self_
+
+hydra:
+  run:
+    dir: "outputs/raw_expert_trajectories/${now:%Y-%m-%d_%H-%M-%S}_${moe_mapf_run_id:}"

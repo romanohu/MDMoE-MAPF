@@ -1,0 +1,7 @@
+_target_: moe_mapf.movingai_random512.MovingAIRandom512EvaluationSuite
+mode: derived
+dataset_dir: ???
+max_episodes: ???
+obs_radius: 5
+start: null
+stop: null

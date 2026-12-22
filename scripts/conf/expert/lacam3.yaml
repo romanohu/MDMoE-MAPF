@@ -1,0 +1,7 @@
+_target_: moe_mapf.interfaces.lacam3.inference.LacamInference
+_convert_: all
+cfg:
+  _target_: moe_mapf.interfaces.lacam3.inference.LacamInferenceConfig
+  timeouts: [1, 5, 10]
+  time_limit: 30
+  solution_selection_mode: first_feasible

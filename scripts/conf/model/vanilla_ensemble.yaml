@@ -1,0 +1,9 @@
+# Uniform arithmetic mean of full expert logits.
+_target_: moe_mapf.models.ExpertMoEPlanner
+combine: mean
+num_experts: 3
+expert_model_type: magat
+expert_model_types: null
+expert_configs: null
+expert_model_paths: null
+expert_config: ${backbone}

@@ -1,0 +1,6 @@
+defaults:
+  - recat
+  - _self_
+
+dim_hidden: 224
+encoder_channels: 224

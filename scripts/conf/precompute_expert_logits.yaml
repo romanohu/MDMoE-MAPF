@@ -1,0 +1,14 @@
+# One-off pass that attaches frozen-expert logits to a dataset, so that router
+# training reads them instead of re-running the experts every epoch.
+dataset_dir: ???
+expert_model_paths: ???      # [/path/to/expert-a.pt, /path/to/expert-b.pt, ...]
+expert_model_type: magat
+expert_model_types: null
+device: cuda
+# Output chunk size.  Attaching logits multiplies a chunk's on-disk size, so
+# this is set independently of the source dataset's chunking.
+chunk_size: 2000
+
+hydra:
+  run:
+    dir: "outputs/imitation_learning_dataset/${now:%Y-%m-%d_%H-%M-%S}_${moe_mapf_run_id:}_expert_logits"

@@ -1,0 +1,107 @@
+project: moe-mapf
+seed: 42
+
+defaults:
+  - mode: dense
+  - expert: lacam3
+  - grid_config: random
+  - model: magat
+  - _self_
+
+device: cuda
+wandb: true
+compile: true
+save_animation: False
+num_epochs: 10
+n_jobs: 10
+dataset_dir: null           # a dataset root, parent, registered chunk .pkl, or a list
+
+# CUDA mixed precision is shared by every training mode.  It is automatically
+# disabled on CPU/MPS; bf16 uses autocast without loss scaling.
+amp:
+  enabled: true
+  dtype: bfloat16           # DGX Spark/modern CUDA default; use float16 on older GPUs
+  grad_scaler: false        # only needed when dtype=float16
+
+performance:
+  cudnn_benchmark: true
+  channels_last: auto          # auto | true | false
+  cuda_prefetch: true
+  fused_optimizer: auto        # auto | true | false
+  compile_dynamic_graphs: true
+  timing: true
+
+# filled in from the dataset metadata at runtime; referenced by model configs
+obs_radius: 5
+communication_radius: null
+feature_channels: [obstacles, agents, goal, cost_to_go]
+
+# shared MAGATPlanner backbone hyperparameters; referenced by the expert-pool
+# model configs via `expert_config: ${backbone}` to avoid duplication.
+backbone:
+  obs_radius: ${obs_radius}
+  feature_channels: ${feature_channels}
+  dim_hidden: 256
+  num_gnn_layers: 3
+  num_decoder_layers: 2
+  heads: 4
+  gnn_dropout: 0.0
+  gnn_hidden_channels: 64
+  batch_norm: false
+
+data:
+  streaming: false          # true = stream chunks from disk (memory-efficient)
+  # Known final-test sets are excluded by canonical map/start/goal identity.
+  # Unknown external test populations cannot be excluded automatically.
+  heldout_fixed_sets: []
+
+dataloader:
+  _target_: torch_geometric.loader.DataLoader
+  batch_size: 48            # tune downward for large ReCAT/MoE configurations
+  shuffle: True
+  num_workers: 4
+  pin_memory: True          # applied only when device is CUDA
+  prefetch_factor: 2
+  persistent_workers: True
+
+optimizer:
+  _target_: torch.optim.AdamW
+  lr: 1e-3
+  weight_decay: 5e-2
+
+scheduler:
+  _target_: torch.optim.lr_scheduler.CosineAnnealingLR
+  T_max: ${num_epochs}
+  eta_min: 1e-6
+
+checkpoint:
+  save_last_n_epochs: 0
+
+online_evaluation:
+  use: True
+  num_samples: 500
+  start_epoch: 1
+  every_epoch: 4
+  dataset_aggregation: False
+  # HMAGAT's quality-improvement online expert. It uses fresh collection rollouts,
+  # so a solved-but-inefficient instance is relabelled from states the policy
+  # reached and lands in the same aggregated dataset as the failure
+  # corrections.  Requires dataset_aggregation.
+  quality_improvement:
+    use: False
+    buffer: 1.2               # relabel only when the policy is this much longer
+    period: 16                # snapshot every h steps of the policy rollout
+    max_instances: 30         # expert-call budget per round
+    activate_after_success_rate: 0.8   # latches once reached
+  run_model:
+    obs_radius: ${obs_radius}
+    communication_radius: ${communication_radius}
+    max_episodes: 128
+    sampling: probabilistic
+    sampling_temperature: 1.0
+    animation: ${save_animation}
+    device: ${device}
+
+hydra:
+  run:
+    dir: "outputs/train/${now:%Y-%m-%d_%H-%M-%S}_${moe_mapf_run_id:}"

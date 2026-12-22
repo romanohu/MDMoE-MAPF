@@ -1,0 +1,16 @@
+# Five action tokens with shared recurrent GAT/GRU communication.
+_target_: moe_mapf.models.ReCATPlanner
+obs_radius: ${obs_radius}
+feature_channels: ${feature_channels}
+dim_hidden: 96
+heads: 4
+num_classes: 5
+edge_dim: 3
+gnn_dropout: 0.0
+encoder_channels: 64
+encoder_dilations: [1, 2, 1, 2]
+encoder_group_norm_groups: 8
+action_embedding_dim: 16
+processor_rounds: 4
+activation: silu
+coordination_scale_init: 0.05

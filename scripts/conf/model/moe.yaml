@@ -1,0 +1,15 @@
+# Joint training of full experts and a soft observation router.
+_target_: moe_mapf.models.ExpertMoEPlanner
+combine: router
+freeze_experts: false
+num_experts: 2
+router_type: linear
+router_dim_hidden: 128
+router_num_layers: 2
+router_activation: relu
+temperature: 1.0
+expert_model_paths: null
+expert_model_type: magat
+expert_model_types: null
+expert_configs: null
+expert_config: ${backbone}

@@ -1,0 +1,24 @@
+seed: 123
+
+defaults:
+  - planner: neural
+  - grid_config: random
+  - _self_
+  - optional evaluation_suite: null
+
+device: cpu
+save_animation: False
+# Per-step, per-agent Expert mixture weights (native eager RouterMoE only).
+record_router_usage: false
+# Native MAGAT/ReCAT/MoE: synchronized forward and exclusive PIBT stage timings.
+record_inference_timing: false
+num_samples: 20
+max_episodes: 128
+evaluation_suite: null
+fixed_eval_set_dir: null
+fixed_eval_start: null
+fixed_eval_stop: null
+
+hydra:
+  run:
+    dir: "outputs/eval_model/${now:%Y-%m-%d_%H-%M-%S}_${moe_mapf_run_id:}"

@@ -1,0 +1,15 @@
+# @package planner
+# Repository-native MAGAT, ReCAT, or MoE checkpoint.
+type: neural
+name: null                       # optional label; defaults to model_type
+fpath: ???
+model_type: magat              # magat | recat | moe
+device: ${device}
+sampling: probabilistic          # deterministic | probabilistic
+sampling_temperature: 1.0
+collision_shielding: pibt        # naive | pibt
+seed: ${seed}
+feature_channels: null           # required only for TorchScript (*_jit.pt) checkpoints
+communication_radius: null       # null follows the model/explicit observation radius
+# Explicit canonical model hyperparameter overrides:
+model_kwargs: null

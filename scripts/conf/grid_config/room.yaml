@@ -1,0 +1,21 @@
+_target_: moe_mapf.grid_config_generator.grid_config_generator_factory
+_convert_: all
+cands_num_agents: [16,32,48]
+obs_radius: 5
+collision_system: "soft"
+max_episode_steps: 128
+map_type_probs: [1.0]
+map_types:
+  - _target_: pogema_toolbox.generators.room_generator.RoomRangeSettings
+    room_width_min: 2
+    room_width_max: 6
+    room_height_min: 2
+    room_height_max: 6
+    num_rows_min: 4
+    num_rows_max: 8
+    num_cols_min: 4
+    num_cols_max: 8
+    uniform: false
+    obstacle_density_min: 0.0
+    obstacle_density_max: 0.0
+    only_centre_obstacles: false

@@ -1,0 +1,5 @@
+defaults:
+  - magat
+  - _self_
+
+gnn_hidden_channels: 512

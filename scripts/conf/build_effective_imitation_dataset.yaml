@@ -1,0 +1,8 @@
+base_dataset_dir: null
+goal_stay_keep_ratio: 0.2
+mask_seed: 42
+chunk_size: 10000
+
+hydra:
+  run:
+    dir: outputs/imitation_learning_dataset/${now:%Y-%m-%d_%H-%M-%S}_${moe_mapf_run_id:}

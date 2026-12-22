@@ -1,0 +1,37 @@
+project: moe-mapf-policy-rl
+seed: 42
+defaults:
+  - planner: neural
+  - grid_config: dense_maze
+  - _self_
+device: cuda
+num_epochs: 100
+num_groups_per_epoch: 25
+rollouts_per_group: 4
+num_val_instances: 85
+val_rollouts_per_instance: 1
+max_episode_steps: 128
+updates_per_epoch: 3
+minibatch_rollouts: 4
+graph_chunk_steps: 16
+likelihood_mode: pibt_prefix
+# null keeps checkpoint scope; true freezes experts; false trains router plus all experts
+freeze_experts: null
+tie_break_scale: 0.1
+reference_kl_coef: 0.01
+entropy_coef: 0.001
+max_grad_norm: 0.5
+checkpoint:
+  save_last_n_epochs: 0
+planner:
+  sampling: probabilistic
+  sampling_temperature: 1.0
+  collision_shielding: pibt
+ppo:
+  clip_epsilon: 0.2
+optimizer:
+  _target_: torch.optim.Adam
+  lr: 1.0e-6
+hydra:
+  run:
+    dir: "outputs/policy_rl/${now:%Y-%m-%d_%H-%M-%S}_${moe_mapf_run_id:}"

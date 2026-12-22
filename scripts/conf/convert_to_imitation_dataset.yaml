@@ -1,0 +1,17 @@
+seed: 0
+split_seed: 42
+val_fraction: 0.2
+
+# Each source is sampled independently. null converts every declared instance.
+sources:
+  - {path: outputs/raw_expert_trajectories/random/, num_instances: null}
+  - {path: outputs/raw_expert_trajectories/maze/, num_instances: null}
+
+n_jobs: 10
+chunk_size: 10000  # converted per-timestep configurations, not raw instances
+feature_channels: [obstacles, agents, goal, cost_to_go]
+communication_radius: null  # null follows the raw trajectory observation radius
+
+hydra:
+  run:
+    dir: "outputs/imitation_learning_dataset/${now:%Y-%m-%d_%H-%M-%S}_${moe_mapf_run_id:}"

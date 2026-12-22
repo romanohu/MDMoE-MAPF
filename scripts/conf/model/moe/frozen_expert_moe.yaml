@@ -1,0 +1,6 @@
+defaults:
+  - /model/moe@_here_
+  - _self_
+
+freeze_experts: true
+expert_model_paths: ???  # ordered pretrained canonical checkpoints
